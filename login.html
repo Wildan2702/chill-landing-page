@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHILL - Login</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: url('./assets/backrgound.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+
+    /* Kotak Login */
+    .login-box {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 40px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 20px auto;
+      max-width: 140px;
+    }
+
+    /* Form Input */
+    .form-label {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 25px;
+      color: #fff;
+      padding: 12px 20px;
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    /* Placeholder jadi putih */
+    .form-control::placeholder {
+      color: #fff;
+      opacity: 0.85;
+    }
+
+    /* Grup Password */
+    .password-group .form-control {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right: none;
+    }
+
+    .password-group .input-group-text {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-left: none;
+      color: #bbb;
+      cursor: pointer;
+      border-top-right-radius: 25px;
+      border-bottom-right-radius: 25px;
+      display: flex;
+      align-items: center;
+      padding-right: 20px;
+    }
+
+    /* Links */
+    .extra-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+    }
+
+    .extra-links a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Tombol */
+    .btn-custom {
+      width: 100%;
+      border-radius: 25px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      margin-bottom: 15px;
+      transition: background 0.3s ease;
+    }
+
+    .btn-login {
+      background: #6c757d;
+      color: #fff;
+    }
+
+    .btn-login:hover {
+      background: #5a6268;
+    }
+
+    .btn-google {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-google img {
+      width: 20px;
+    }
+
+    .btn-google:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 25px;
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <img src="./assets/Logo.png" alt="CHILL Logo" class="logo">
+
+    <h2>Masuk</h2>
+    <p>Selamat datang kembali!</p>
+
+    <form>
+      <!-- Username -->
+      <div class="mb-3 text-start">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" id="username" class="form-control" placeholder="Masukkan username">
+      </div>
+
+      <!-- Password -->
+      <div class="mb-2 text-start">
+        <label for="password" class="form-label">Kata Sandi</label>
+        <div class="input-group password-group">
+          <input type="password" id="password" class="form-control" placeholder="Masukkan kata sandi">
+          <span class="input-group-text" id="toggleIcon" onclick="togglePassword()">
+            <i class="bi bi-eye"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="extra-links">
+        <span>Belum punya akun? <a href="register.html">Daftar</a></span>
+        <a href="#">Lupa kata sandi?</a>
+      </div>
+
+      <!-- Tombol Login -->
+      <button type="submit" class="btn btn-custom btn-login">Masuk</button>
+
+      <p class="my-2">Atau</p>
+
+      <!-- Tombol Google -->
+      <button type="button" class="btn btn-custom btn-google">
+        <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google">
+        Masuk dengan Google
+      </button>
+    </form>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById("password");
+      const icon = document.querySelector("#toggleIcon i");
+
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.replace("bi-eye", "bi-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.replace("bi-eye-slash", "bi-eye");
+      }
+    }
+  </script>
+
+</body>
+</html>
